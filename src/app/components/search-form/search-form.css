@@ -1,0 +1,142 @@
+.search-form-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  /* min-width: 50px; */
+}
+
+.search-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.search-input,
+.search-input-date {
+  /* height: 22px; */
+  padding: 8px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.search-select {
+  height: 40px;
+  padding: 8px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1e293b;
+  /* color: #94a3b8; */
+  transition: all 0.2s ease;
+}
+
+.search-input:focus,
+.search-input-date:focus,
+.search-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background-color: #ffffff;
+}
+
+.search-date-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-date-separator {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.search-actions {
+  display: flex;
+  gap: 10px;
+  align-self: flex-end;
+}
+
+.search-button-submit {
+  height: 40px;
+  padding: 0 24px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.search-button-submit:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.search-button-submit:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.search-button-reset {
+  height: 40px;
+  padding: 0 20px;
+  background-color: transparent;
+  color: #64748b;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.search-button-reset:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .search-form-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field {
+    min-width: 100%;
+  }
+
+  .search-actions {
+    margin-top: 10px;
+    flex-direction: column-reverse;
+  }
+
+  .search-button-submit,
+  .search-button-reset {
+    width: 100%;
+  }
+}

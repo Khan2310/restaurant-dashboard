@@ -1,0 +1,41 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()" class="search-form-container">
+  <div class="search-field">
+    <label class="search-label">Order ID:</label>
+    <input
+      type="text"
+      formControlName="orderId"
+      class="search-input"
+      placeholder="Enter Order ID"
+    />
+  </div>
+
+  <div class="search-field">
+    <label class="search-label">Date Range:</label>
+    <div class="search-date-group">
+      <input type="date" formControlName="startDate" class="search-input-date" />
+      <span class="search-date-separator">to</span>
+      <input type="date" formControlName="endDate" class="search-input-date" />
+    </div>
+  </div>
+
+  <div class="search-field">
+    <label class="search-label">Status:</label>
+    <select formControlName="status" class="search-select">
+      <option value="" disabled>Select status</option>
+      <option *ngFor="let opt of options" [value]="opt.value">{{ opt.label }}</option>
+    </select>
+  </div>
+
+  <div class="search-field">
+    <label class="search-label">Payment method:</label>
+    <select formControlName="paymentMethod" class="search-select">
+      <option value="" disabled>Select payment method</option>
+      <option *ngFor="let opt of paymentOptions" [value]="opt.value">{{ opt.label }}</option>
+    </select>
+  </div>
+
+  <div class="search-actions">
+    <button type="button" class="search-button-reset" (click)="onReset()">Reset</button>
+    <button type="submit" class="search-button-submit" [disabled]="myForm.invalid">Search</button>
+  </div>
+</form>

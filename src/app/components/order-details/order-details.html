@@ -1,0 +1,38 @@
+<div class="modal-header">
+  <h4 class="modal-title">Order Details: {{ order?.orderId }}</h4>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="activeModal.dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  <div class="detail-row">
+    <span class="label">Customer Name:</span>
+    <span class="value">{{ order?.customer?.name }}</span>
+  </div>
+  <div class="detail-row">
+    <span class="label">Status:</span>
+    <span class="status-badge" [ngClass]="getStatusClass(order?.status)">
+      {{ order?.status | titlecase }}
+    </span>
+  </div>
+  <hr />
+  <h5>Items</h5>
+  <ol>
+    <li *ngFor="let item of order?.items">
+      {{ item.name }} --> {{ item.quantity }}x ${{ item.price }} = ${{ item.totalPrice }}
+    </li>
+  </ol>
+  <hr />
+  <div class="detail-row">
+    <span class="label">Total Amount:</span>
+    <span class="value text-success">${{ totalAmount }}</span>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Close</button>
+</div>

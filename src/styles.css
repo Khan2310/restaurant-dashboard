@@ -1,1 +1,76 @@
 /* You can add global styles to this file, and also import other style files */
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ngx-datatable header */
+.ngx-datatable.material .datatable-header {
+  background-color: #ced9e3;
+  border-bottom: 2px solid #31389e;
+  height: 50px !important;
+}
+
+/* ngx-datatable header cells */
+.ngx-datatable.material .datatable-header .datatable-header-cell {
+  padding: 12px 15px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* ngx-datatable cells row */
+.ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell {
+  padding: 0 15px !important;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333333;
+  border-bottom: 1px solid #efe7e7;
+}
+
+/* ngx-datatable rows hover*/
+.ngx-datatable.material .datatable-body .datatable-body-row:hover {
+  background-color: #eaeff0 !important;
+  transition: background-color 0.2s ease;
+}
+
+.ngx-datatable.material .datatable-body .empty-row {
+  text-align: center;
+  padding: 50px 0;
+  font-size: 1.2rem;
+  color: #a0aec0;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-cancelled {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.status-refunded {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.status-default {
+  background-color: #e2e3e5;
+  color: #383d41;
+}

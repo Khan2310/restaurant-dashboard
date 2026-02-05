@@ -1,0 +1,86 @@
+<div class="order-list-container">
+  <app-search-form (search)="onSearch($event)"></app-search-form>
+  <h3 class="header-title">Orders List</h3>
+  <ngx-datatable
+    class="material"
+    [rows]="rows"
+    [columns]="columns"
+    [columnMode]="'flex'"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="50"
+    [scrollbarV]="false"
+    [limit]="pageSize"
+    [offset]="currentPage"
+    [count]="rows.length"
+    [loadingIndicator]="false"
+    [messages]="{ emptyMessage: 'Sorry, No orders found today.' }"
+    (activate)="onActivate($event)"
+    (page)="onPageChange($event)"
+  >
+    <ngx-datatable-footer>
+      <ng-template
+        let-rowCount="rowCount"
+        let-pageSize="pageSize"
+        let-selectedCount="selectedCount"
+        let-curPage="curPage"
+        let-offset="offset"
+        ngx-datatable-footer-template
+      >
+        <div class="footer-bottom-text">
+          <div class="page-count">
+            Showing {{ (curPage - 1) * pageSize + 1 }} to
+            {{
+              (curPage - 1) * pageSize + pageSize > rowCount
+                ? rowCount
+                : (curPage - 1) * pageSize + pageSize
+            }}
+            of {{ rowCount }} entries
+          </div>
+
+          <div class="pagination-controls">
+            <button class="page-btn" [disabled]="curPage === 0" (click)="goToPreviousPage()">
+              Previous
+            </button>
+
+            <span class="page-info"> Page {{ curPage }} of {{ totalPages }} </span>
+
+            <button class="page-btn" [disabled]="curPage === totalPages" (click)="goToNextPage()">
+              Next
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    </ngx-datatable-footer>
+  </ngx-datatable>
+</div>
+
+<ng-template #headerTemplate ngx-datatable-header-template let-column="column">
+  <span class="table-header-title-style">
+    {{ column.name | uppercase }}
+  </span>
+</ng-template>
+
+<ng-template #serialTemplate let-row="row" let-rowIndex="rowIndex" ngx-datatable-cell-template>
+  <span>{{ rowIndex + 1 }}</span>
+</ng-template>
+
+<ng-template #statusTemplate let-row="row" let-value="value" ngx-datatable-cell-template>
+  <span class="status-badge" [ngClass]="getStatusClass(value)">
+    {{ value | titlecase }}
+  </span>
+</ng-template>
+
+<ng-template #paymentTemplate let-row="row" let-value="value" ngx-datatable-cell-template>
+  <span class="payment-badge" [ngClass]="getPaymentClass(value)">
+    {{ value | titlecase }}
+  </span>
+</ng-template>
+
+<ng-template #dateTemplate let-row="row" let-value="value" ngx-datatable-cell-template>
+  <span>{{ value | date: 'yyyy/MM/dd' }}</span>
+</ng-template>
+
+<ng-template #currencyTemplate let-row="row" let-value="value" ngx-datatable-cell-template>
+  <span>${{ getTotalAmount(row) | number: '1.2-2' }}</span>
+</ng-template>

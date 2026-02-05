@@ -1,0 +1,146 @@
+.header-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2f2f32;
+  letter-spacing: -0.04em;
+  /* margin: 1rem 0 2rem 0; */
+  border-bottom: 1px solid #d6dae0;
+}
+
+/* 
+.order-list-container {
+  padding: 20px;
+} 
+*/
+
+.order-list-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ngx-datatable styles */
+ngx-datatable {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+}
+
+.table-header-title-style {
+  font-weight: bold;
+  color: #366fa1;
+}
+
+/* Custom footer styling */
+ngx-datatable ngx-datatable-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+.page-count {
+  font-size: 14px;
+  color: #6c757d;
+  margin-right: 16px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: white;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.page-btn:disabled {
+  color: #6c757d;
+  cursor: not-allowed;
+  background: #e9ecef;
+}
+
+.page-info {
+  font-size: 14px;
+  color: #495057;
+  font-weight: 500;
+}
+
+.footer-bottom-text {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+}
+
+/* Payment badges */
+.payment-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.payment-card {
+  background-color: #f5cdff;
+  color: #690485;
+}
+
+.payment-cash {
+  background-color: #dfedd4;
+  color: #419010;
+}
+
+.payment-online {
+  background-color: #d7ddf8;
+  color: #1c5172;
+}
+
+.payment-default {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
